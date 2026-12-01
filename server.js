@@ -22,7 +22,12 @@ const server = http.createServer((req, res) => {
     let reqUrl = req.url.split('?')[0];
     if (reqUrl === '/') reqUrl = '/index.html';
 
-    const filePath = path.join(__dirname, reqUrl);
+    let filePath = path.join(__dirname, reqUrl);
+
+    // Support clean URLs locally (e.g. /about -> /about.html) matching Vercel cleanUrls: true
+    if (!path.extname(filePath) && !fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
+        filePath = filePath + '.html';
+    }
 
     // Prevent directory traversal
     if (!filePath.startsWith(__dirname)) {

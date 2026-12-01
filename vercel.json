@@ -2,36 +2,5 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "quotecraft.nestmategroup.online"
-        }
-      ],
-      "destination": "/quotecraft.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "qrstudio.nestmategroup.online"
-        }
-      ],
-      "destination": "/qr-studio.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "omnicalc.nestmategroup.online"
-        }
-      ],
-      "destination": "/omnicalc.html"
-    }
-  ]
+  "trailingSlash": false
 }
